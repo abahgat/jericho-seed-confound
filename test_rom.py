@@ -20,8 +20,10 @@ import rom
 DATA = pathlib.Path(__file__).parent / "data"
 ARTIFACTS = sorted(DATA.glob("*.json"))
 
-#: Artifacts made by replaying the game, which therefore carry ROM provenance.
+#: Artifacts made by replaying a single game, carrying top-level ROM provenance.
 ROM_ARTIFACTS = sorted(DATA.glob("seed_*_demo_jericho-*.json"))
+#: Multi-game suite artifacts, carrying per-game ROM provenance inside `games[]`.
+SUITE_ARTIFACTS = sorted(DATA.glob("seed_*_suite_jericho-*.json"))
 #: Artifacts that legitimately record no ROM: the prevalence screen reads source
 #: code off GitHub and never boots the engine.
 ROMLESS_PREFIXES = ("audit_frotzenv_seeding_",)
@@ -29,6 +31,7 @@ ROMLESS_PREFIXES = ("audit_frotzenv_seeding_",)
 
 def test_artifacts_exist():
     assert ROM_ARTIFACTS, "no demo artifacts in data/ — the ROM contract has nothing to bind to"
+    assert SUITE_ARTIFACTS, "no suite artifacts in data/ — the multi-game ROM contract has nothing to bind to"
 
 
 @pytest.mark.parametrize("path", ROM_ARTIFACTS, ids=lambda p: p.stem)
@@ -46,6 +49,22 @@ def test_artifacts_name_the_expected_rom(path):
     assert json.loads(path.read_text())["rom"] == rom.DEFAULT_BASENAME
 
 
+@pytest.mark.parametrize("path", SUITE_ARTIFACTS, ids=lambda p: p.stem)
+def test_suite_artifacts_match_expected_hashes(path):
+    """Every game entry in a multi-game suite artifact must match rom.EXPECTED_SHA256_BY_ROM."""
+    data = json.loads(path.read_text())
+    games = data.get("games", [])
+    assert games, f"{path.name} has no games[]"
+    for g in games:
+        rom_name = g["rom"]
+        assert rom_name in rom.EXPECTED_SHA256_BY_ROM, (
+            f"{path.name}: {rom_name!r} is not registered in rom.EXPECTED_SHA256_BY_ROM"
+        )
+        assert g["rom_sha256"] == rom.EXPECTED_SHA256_BY_ROM[rom_name], (
+            f"{path.name}: {rom_name!r} hash mismatch against rom.EXPECTED_SHA256_BY_ROM"
+        )
+
+
 @pytest.mark.parametrize("path", ARTIFACTS, ids=lambda p: p.stem)
 def test_no_artifact_escapes_the_rom_contract(path):
     """Every file in data/ is either engine-backed or explicitly not.
@@ -53,9 +72,18 @@ def test_no_artifact_escapes_the_rom_contract(path):
     Narrowing the two tests above to a glob would let a future engine-backed
     artifact that forgot to record `rom_sha256` pass by not matching. Each
     artifact must therefore land on one side of the line explicitly: demo
-    artifacts declare a ROM, the prevalence screen declares none.
+    artifacts declare a ROM (top-level or per-game in `games[]`), the
+    prevalence screen declares none.
     """
-    declares_rom = "rom_sha256" in json.loads(path.read_text())
+    payload = json.loads(path.read_text())
+    declares_top_rom = "rom_sha256" in payload
+    games = payload.get("games")
+    declares_suite_roms = (
+        isinstance(games, list)
+        and len(games) > 0
+        and all("rom_sha256" in g and "rom" in g for g in games)
+    )
+    declares_rom = declares_top_rom or declares_suite_roms
     if path.name.startswith(ROMLESS_PREFIXES):
         assert not declares_rom, (
             f"{path.name} is named as a ROM-less artifact but records a ROM hash — "
@@ -73,6 +101,9 @@ def test_no_artifact_escapes_the_rom_contract(path):
 def test_expected_hash_is_a_sha256():
     assert len(rom.EXPECTED_SHA256) == 64
     assert set(rom.EXPECTED_SHA256) <= set("0123456789abcdef")
+    for rom_name, digest in rom.EXPECTED_SHA256_BY_ROM.items():
+        assert len(digest) == 64, f"{rom_name}: digest not 64 hex chars"
+        assert set(digest) <= set("0123456789abcdef"), f"{rom_name}: non-hex digest"
 
 
 def test_readme_quotes_the_enforced_hash():

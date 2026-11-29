@@ -32,6 +32,7 @@
   "conditions": [
     {
       "condition": "baseline",
+      "died": false,
       "fight_obs": "The fatal blow strikes the troll square in the heart:  He dies.\nAlmost as soon as the troll breathes his last breath, a cloud of sinister black fog envelops him, and when the fog lifts, the carcass has disappeared.\nYour sword is no longer glowing.",
       "matches_baseline": true,
       "n_actions": 28,
@@ -41,6 +42,7 @@
     },
     {
       "condition": "quiet padding x1",
+      "died": false,
       "fight_obs": "The fatal blow strikes the troll square in the heart:  He dies.\nAlmost as soon as the troll breathes his last breath, a cloud of sinister black fog envelops him, and when the fog lifts, the carcass has disappeared.\nYour sword is no longer glowing.",
       "matches_baseline": true,
       "n_actions": 29,
@@ -50,6 +52,7 @@
     },
     {
       "condition": "quiet padding x3",
+      "died": false,
       "fight_obs": "The fatal blow strikes the troll square in the heart:  He dies.\nAlmost as soon as the troll breathes his last breath, a cloud of sinister black fog envelops him, and when the fog lifts, the carcass has disappeared.\nYour sword is no longer glowing.",
       "matches_baseline": true,
       "n_actions": 31,
@@ -59,6 +62,7 @@
     },
     {
       "condition": "rng padding x1",
+      "died": true,
       "fight_obs": "A good stroke, but it's too slow; the troll dodges.\nThe flat of the troll's axe hits you delicately on the head, knocking you out.\nConquering his fears, the troll puts you to death.\nIt appears that that last blow was too much for you. I'm afraid you are dead.\n \n   ****  You have died  **** \n\nNow, let's take a look here... Well, you probably deserve another chance. I can't quite fix you up completely, but you can't have everything.\n\nForest\nThis is a forest, with trees in all directions. To the east, there appears to be sunlight.",
       "matches_baseline": false,
       "n_actions": 29,

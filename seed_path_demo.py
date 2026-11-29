@@ -60,74 +60,142 @@ QUIET_INSERT_INDEX = 6   # above ground, before the house — no RNG-consuming N
 RNG_INSERT_INDEX = 27    # inside the Troll Room, immediately before the kill
 PAD_ACTION = "look"      # the SAME action string in both padded conditions
 
+#: Multi-game path-axis specification:
+#: (display_name, rom_basename, prefix_len, quiet_insert_index, rng_insert_index)
+SUITE_PATH_SPECS = [
+    ("Zork I", "zork1.z5", 28, 6, 27),
+    ("Adventure", "advent.z5", 60, 28, 29),
+    ("Zork III", "zork3.z5", 100, 45, 59),
+    ("ZTUU", "ztuu.z5", 80, 1, 55),
+    ("Spellbreaker", "spellbrkr.z3", 160, 103, 124),
+    ("Wishbringer", "wishbringer.z3", 150, 4, 79),
+]
 
-def walkthrough_prefix_through_troll():
-    with closing(jericho.FrotzEnv(ROM)) as env:
+
+def walkthrough_prefix_through_troll(rom_path=None):
+    target_rom = rom_path or ROM
+    with closing(jericho.FrotzEnv(target_rom)) as env:
         wt = env.get_walkthrough()
     kill_idx = next(i for i, a in enumerate(wt) if a.lower() == KILL_ACTION.lower())
     return wt[: kill_idx + 1]
 
 
-def replay(actions):
+def replay(actions, rom_path=None):
     """Replay under the UNSEEDED default (the silent walkthrough tape).
 
     Closed on the way out, as in `seed_confound_demo.replay`.
     """
-    with closing(jericho.FrotzEnv(ROM)) as env:
+    target_rom = rom_path or ROM
+    with closing(jericho.FrotzEnv(target_rom)) as env:
         env.reset()
-        obs = None
+        obs = ""
+        done = False
         for a in actions:
             obs, _reward, done, _info = env.step(a)
             if done:
                 break
+        victory = bool(env.victory())
         return {
             "resolved_seed": getattr(env, "_seed", None),
             "score": env.get_score(),
             "state_hash": env.get_world_state_hash(),
             "fight_obs": obs.strip(),
+            "died": bool(done) and not victory,
             "n_actions": len(actions),
         }
+
+
+def run_game_path(rom_path: str, base_actions: list[str], quiet_idx: int,
+                  rng_idx: int, *, game_name: str | None = None) -> dict:
+    """Run all four path-axis conditions on one ROM."""
+    conditions = []
+    for name, acts in [
+        ("baseline", base_actions),
+        ("quiet padding x1",
+         base_actions[:quiet_idx] + [PAD_ACTION] * 1 + base_actions[quiet_idx:]),
+        ("quiet padding x3",
+         base_actions[:quiet_idx] + [PAD_ACTION] * 3 + base_actions[quiet_idx:]),
+        ("rng padding x1",
+         base_actions[:rng_idx] + [PAD_ACTION] * 1 + base_actions[rng_idx:]),
+    ]:
+        r = replay(acts, rom_path=rom_path)
+        r["condition"] = name
+        conditions.append(r)
+
+    base = conditions[0]
+    label = game_name or os.path.basename(rom_path)
+    print(f"Path-axis ({label}, prefix={len(base_actions)}, quiet={quiet_idx}, rng={rng_idx}):")
+    for c in conditions:
+        same = (c["state_hash"] == base["state_hash"]
+                and c["score"] == base["score"]
+                and c["fight_obs"] == base["fight_obs"])
+        c["matches_baseline"] = same
+        print(f"  {c['condition']:18} actions={c['n_actions']:3d} score={c['score']:3d} "
+              f"died={str(c['died']):5} matches_baseline={str(same):5}  "
+              f"obs: {c['fight_obs'][:55]!r}")
+
+    print(f"\nReading (jericho {jericho.__version__}):")
+    for line in reading.describe_path_axis(
+            conditions, pad_action=PAD_ACTION,
+            quiet_index=quiet_idx, rng_index=rng_idx):
+        print(f"  - {line}")
+    print()
+
+    result = {
+        "rom": os.path.basename(rom_path),
+        "rom_sha256": rom_util.sha256(rom_path),
+        "walkthrough_seed": base["resolved_seed"],
+        "pad_action": PAD_ACTION,
+        "actions": len(base_actions),
+        "quiet_insert_index": quiet_idx,
+        "rng_insert_index": rng_idx,
+        "base_action_list": base_actions,
+        "conditions": conditions,
+    }
+    if game_name is not None:
+        result["game"] = game_name
+    return result
 
 
 def main():
     global ROM
     ap = argparse.ArgumentParser()
     rom_util.add_rom_arguments(ap, "seed_path_demo.py")
+    ap.add_argument("--suite-dir", metavar="DIR",
+                    help="Run the multi-game path-axis suite (6 games) from DIR containing "
+                         "BYU-PCCL jericho-game-suite ROMs.")
     ap.add_argument("--out", nargs="?", const="", metavar="PATH",
                     help="Write the machine-readable artifact. Bare --out uses the "
-                         "canonical data/seed_path_demo_jericho-<version>.json.")
+                         "canonical data/seed_path_{demo,suite}_jericho-<version>.json.")
     args = ap.parse_args()
+
+    if args.suite_dir:
+        games = []
+        for game_name, rom_name, k, qi, ri in SUITE_PATH_SPECS:
+            rom_path = rom_util.resolve_named(
+                rom_name, args.suite_dir, verify=not args.no_verify_rom)
+            with closing(jericho.FrotzEnv(rom_path)) as env:
+                base_actions = env.get_walkthrough()[:k]
+            games.append(run_game_path(
+                rom_path, base_actions, qi, ri, game_name=game_name))
+        if args.out is not None:
+            path = args.out or os.path.join(
+                ARTIFACT_DIR, f"seed_path_suite_jericho-{jericho.__version__}.json")
+            os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+            artifact = {
+                "jericho_version": jericho.__version__,
+                "pad_action": PAD_ACTION,
+                "games": games,
+            }
+            with open(path, "w") as fh:
+                json.dump(artifact, fh, indent=2, sort_keys=True)
+                fh.write("\n")
+            print(f"wrote {path}")
+        return
+
     ROM = rom_util.resolve_from_args(args)
-
-    base_actions = walkthrough_prefix_through_troll()
-    conditions = []
-    for name, acts in [
-        ("baseline", base_actions),
-        ("quiet padding x1",
-         base_actions[:QUIET_INSERT_INDEX] + [PAD_ACTION] * 1 + base_actions[QUIET_INSERT_INDEX:]),
-        ("quiet padding x3",
-         base_actions[:QUIET_INSERT_INDEX] + [PAD_ACTION] * 3 + base_actions[QUIET_INSERT_INDEX:]),
-        ("rng padding x1",
-         base_actions[:RNG_INSERT_INDEX] + [PAD_ACTION] * 1 + base_actions[RNG_INSERT_INDEX:]),
-    ]:
-        r = replay(acts)
-        r["condition"] = name
-        conditions.append(r)
-
-    base = conditions[0]
-    for c in conditions:
-        same = (c["state_hash"] == base["state_hash"]
-                and c["score"] == base["score"]
-                and c["fight_obs"] == base["fight_obs"])
-        c["matches_baseline"] = same
-        print(f"  {c['condition']:18} actions={c['n_actions']:2d} score={c['score']:3d} "
-              f"matches_baseline={same}  fight: {c['fight_obs'][:60]!r}")
-
-    print(f"\nReading (jericho {jericho.__version__}):")
-    for line in reading.describe_path_axis(
-            conditions, pad_action=PAD_ACTION,
-            quiet_index=QUIET_INSERT_INDEX, rng_index=RNG_INSERT_INDEX):
-        print(f"  - {line}")
+    base_actions = walkthrough_prefix_through_troll(ROM)
+    game_data = run_game_path(ROM, base_actions, QUIET_INSERT_INDEX, RNG_INSERT_INDEX)
 
     if args.out is not None:
         path = args.out or os.path.join(
@@ -135,19 +203,19 @@ def main():
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         artifact = {
             "jericho_version": jericho.__version__,
-            "rom": os.path.basename(ROM),
-            "rom_sha256": rom_util.sha256(ROM),
+            "rom": game_data["rom"],
+            "rom_sha256": game_data["rom_sha256"],
             "kill_action": KILL_ACTION,
             "pad_action": PAD_ACTION,
             "quiet_insert_index": QUIET_INSERT_INDEX,
             "rng_insert_index": RNG_INSERT_INDEX,
             "base_action_list": base_actions,
-            "conditions": conditions,
+            "conditions": game_data["conditions"],
         }
         with open(path, "w") as fh:
             json.dump(artifact, fh, indent=2, sort_keys=True)
             fh.write("\n")
-        print(f"\nwrote {path}")
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":

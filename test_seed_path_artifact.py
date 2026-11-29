@@ -112,3 +112,63 @@ def test_version_invariance():
             f"artifacts differ beyond the engine version in {sorted(differing)} — "
             "either the engine changed the RNG path or the demo is not deterministic"
         )
+
+
+# --------------------------------------------------------------------------
+# Multi-game path-axis suite artifacts (`seed_path_suite_jericho-*.json`)
+# --------------------------------------------------------------------------
+
+SUITE_ARTIFACTS = sorted(DATA.glob("seed_path_suite_jericho-*.json"))
+
+
+def test_suite_artifacts_exist():
+    assert len(SUITE_ARTIFACTS) >= 2, (
+        "expected seed_path_suite_jericho-*.json for both 3.2.0 and 3.3.1"
+    )
+
+
+@pytest.mark.parametrize("path", SUITE_ARTIFACTS, ids=lambda p: p.stem)
+def test_suite_every_game_shows_quiet_invariance_and_rng_flip(path):
+    """Every game in the 6-game path-axis suite must satisfy both path-axis claims."""
+    a = _load(path)
+    assert a["pad_action"].lower() == "look"
+    assert len(a["games"]) == 6
+    for g in a["games"]:
+        for field in ("game", "rom", "rom_sha256", "walkthrough_seed", "pad_action",
+                      "actions", "quiet_insert_index", "rng_insert_index",
+                      "base_action_list", "conditions"):
+            assert field in g, f"{path.name}/{g.get('rom')}: missing {field!r}"
+        assert g["pad_action"].lower() == "look"
+        assert g["quiet_insert_index"] < g["rng_insert_index"]
+
+        wt_seed = g["walkthrough_seed"]
+        assert all(c["resolved_seed"] == wt_seed for c in g["conditions"])
+
+        base = _condition(g, "baseline")
+        for needle in ("quiet padding x1", "quiet padding x3"):
+            c = _condition(g, needle)
+            assert c["matches_baseline"] is True
+            assert c["state_hash"] == base["state_hash"]
+            assert c["score"] == base["score"]
+            assert c["fight_obs"] == base["fight_obs"]
+            assert c["n_actions"] > base["n_actions"]
+
+        rng = _condition(g, "rng padding x1")
+        q1 = _condition(g, "quiet padding x1")
+        assert rng["n_actions"] == q1["n_actions"]
+        assert rng["matches_baseline"] is False
+        assert rng["state_hash"] != base["state_hash"]
+        assert rng["score"] != base["score"] or rng["fight_obs"] != base["fight_obs"]
+
+
+def test_suite_version_invariance():
+    """All 6 games x 4 path conditions must be byte-for-byte identical across 3.2.0 and 3.3.1."""
+    if len(SUITE_ARTIFACTS) < 2:
+        pytest.skip("version-invariance needs suite artifacts from two engine versions")
+    first, *rest = [_load(p) for p in SUITE_ARTIFACTS]
+    for other in rest:
+        assert first["jericho_version"] != other["jericho_version"]
+        differing = {k for k in set(first) | set(other) if first.get(k) != other.get(k)}
+        assert differing == {"jericho_version"}, (
+            f"path suite artifacts differ beyond jericho_version in {sorted(differing)}"
+        )

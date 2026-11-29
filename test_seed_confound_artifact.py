@@ -121,3 +121,60 @@ def test_version_invariance():
             f"artifacts differ beyond the engine version in {sorted(differing)} — "
             "either the engine changed the RNG path or the demo is not deterministic"
         )
+
+
+# --------------------------------------------------------------------------
+# Multi-game N=100 suite artifacts (`seed_confound_suite_jericho-*.json`)
+# --------------------------------------------------------------------------
+
+SUITE_ARTIFACTS = sorted(DATA.glob("seed_confound_suite_jericho-*.json"))
+
+
+def test_suite_artifacts_exist():
+    assert len(SUITE_ARTIFACTS) >= 2, (
+        "expected seed_confound_suite_jericho-*.json for both 3.2.0 and 3.3.1"
+    )
+
+
+@pytest.mark.parametrize("path", SUITE_ARTIFACTS, ids=lambda p: p.stem)
+def test_suite_every_game_collapses_on_default_and_seed0_and_varies_when_randomized(path):
+    """Every game in the 6-game N=100 suite must exhibit the full seed-axis confound."""
+    a = _load(path)
+    assert a["runs_per_condition"] == 100
+    assert len(a["games"]) == 6
+    for g in a["games"]:
+        for field in ("game", "rom", "rom_sha256", "walkthrough_seed", "actions",
+                      "action_list", "runs_per_condition", "conditions"):
+            assert field in g, f"{path.name}/{g.get('rom')}: missing {field!r}"
+        assert g["actions"] == len(g["action_list"])
+        assert g["runs_per_condition"] == 100
+
+        d = _condition(g, "default")
+        z = _condition(g, "seed=0")
+        r = _condition(g, "randomized")
+
+        wt_seed = g["walkthrough_seed"]
+        # Default and seed=0 collapse to 1 world state (SD=0) on the walkthrough seed
+        assert d["n"] == 100 and z["n"] == 100 and r["n"] == 100
+        assert d["distinct_world_states"] == 1 and d["score_sd"] == 0.0
+        assert z["distinct_world_states"] == 1 and z["score_sd"] == 0.0
+        assert d["resolved_seeds"] == [wt_seed]
+        assert z["resolved_seeds"] == [wt_seed]
+
+        # Randomized positive seeds recover multi-state and score variation
+        assert r["distinct_world_states"] > 1
+        assert r["score_sd"] > 0.0
+        assert all(s >= 1 for s in r["resolved_seeds"])
+
+
+def test_suite_version_invariance():
+    """All 6 games x 300 runs must be byte-for-byte identical between 3.2.0 and 3.3.1."""
+    if len(SUITE_ARTIFACTS) < 2:
+        pytest.skip("version-invariance needs suite artifacts from two engine versions")
+    first, *rest = [_load(p) for p in SUITE_ARTIFACTS]
+    for other in rest:
+        assert first["jericho_version"] != other["jericho_version"]
+        differing = {k for k in set(first) | set(other) if first.get(k) != other.get(k)}
+        assert differing == {"jericho_version"}, (
+            f"suite artifacts differ beyond jericho_version in {sorted(differing)}"
+        )

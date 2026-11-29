@@ -8,6 +8,8 @@ zork1.z5
 *.zblorb
 
 .venv/
+.venv-*/
+.roms/
 __pycache__/
 *.py[cod]
 .pytest_cache/

@@ -53,14 +53,26 @@ META_SEED = 20260724  # fixes the DEMO's own seed draw so the demo is reproducib
 # only in prose. `test_seed_confound_artifact.py` validates them without jericho.
 ARTIFACT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
+#: Multi-game benchmark suite specification: (display_name, rom_basename, walkthrough_prefix_len).
+SUITE_SPECS = [
+    ("Zork I", "zork1.z5", 40),
+    ("Adventure", "advent.z5", 60),
+    ("Zork III", "zork3.z5", 100),
+    ("ZTUU", "ztuu.z5", 80),
+    ("Spellbreaker", "spellbrkr.z3", 160),
+    ("Wishbringer", "wishbringer.z3", 150),
+]
 
-def replay(seed, actions):
+
+def replay(seed, actions, rom_path=None):
     """Replay a fixed action list under one engine seed; return outcome DVs.
 
     Closed on the way out: each FrotzEnv loads its own private copy of
     libfrotz.so, so N un-closed runs hold N libraries and N Frotz VMs.
     """
-    env = jericho.FrotzEnv(ROM, seed=seed) if seed is not None else jericho.FrotzEnv(ROM)
+    target_rom = rom_path or ROM
+    env = (jericho.FrotzEnv(target_rom, seed=seed) if seed is not None
+           else jericho.FrotzEnv(target_rom))
     with closing(env):
         env.reset()
         resolved = getattr(env, "_seed", None)  # Jericho stores the resolved engine seed
@@ -73,11 +85,13 @@ def replay(seed, actions):
             state_hash = env.get_world_state_hash()
         except Exception:
             state_hash = None
+        victory = bool(env.victory())
         return {
             "resolved_seed": resolved,
             "score": env.get_score(),
             "state_hash": state_hash,
-            "died": bool(done) and not env.victory(),
+            "died": bool(done) and not victory,
+            "victory": victory,
         }
 
 
@@ -86,7 +100,7 @@ def summarize(name, results):
     hashes = {r["state_hash"] for r in results}
     rseeds = sorted({r["resolved_seed"] for r in results if r["resolved_seed"] is not None})
     sd = st.pstdev(scores) if len(scores) > 1 else 0.0
-    print(f"  {name:22} N={len(results):2d}  score mean={st.mean(scores):5.1f} SD={sd:5.2f} "
+    print(f"  {name:22} N={len(results):3d}  score mean={st.mean(scores):5.1f} SD={sd:5.2f} "
           f"(min={min(scores)}, max={max(scores)})  distinct_scores={len(set(scores))}  "
           f"distinct_world_states={len(hashes)}  deaths={sum(r['died'] for r in results)}")
     return {
@@ -99,67 +113,111 @@ def summarize(name, results):
         "distinct_scores": len(set(scores)),
         "distinct_world_states": len(hashes),
         "deaths": sum(r["died"] for r in results),
+        "victories": sum(r.get("victory", False) for r in results),
         "resolved_seeds": rseeds,
         "runs": results,
     }
 
 
-def default_artifact_path():
-    """One file per engine version: two versions' artifacts differing only in the
-    `jericho_version` field ARE the note's version-invariance evidence."""
-    return os.path.join(
-        ARTIFACT_DIR, f"seed_confound_demo_jericho-{jericho.__version__}.json")
+def run_game(rom_path: str, n_actions: int, n_runs: int, *, game_name: str | None = None) -> dict:
+    """Run all three seed regimes on one ROM and return its artifact dict."""
+    with closing(jericho.FrotzEnv(rom_path)) as wt_env:
+        wt_env.reset()
+        wt_seed = getattr(wt_env, "_seed", None)
+        actions = wt_env.get_walkthrough()[:n_actions]
 
-
-def main():
-    global ROM
-    ap = argparse.ArgumentParser()
-    rom_util.add_rom_arguments(ap, "seed_confound_demo.py")
-    ap.add_argument("--actions", type=int, default=40,
-                    help="Fixed walkthrough-prefix length (default 40; past the troll fight).")
-    ap.add_argument("--runs", type=int, default=12, help="Runs per condition (default 12).")
-    ap.add_argument("--out", nargs="?", const="", metavar="PATH",
-                    help="Write the machine-readable artifact. Bare --out uses the "
-                         "canonical data/seed_confound_demo_jericho-<version>.json.")
-    args = ap.parse_args()
-    ROM = rom_util.resolve_from_args(args)
-
-    with closing(jericho.FrotzEnv(ROM)) as wt_env:
-        actions = wt_env.get_walkthrough()[:args.actions]
-    print(f"Fixed policy: first {len(actions)} actions of Jericho's Zork I walkthrough "
+    label = game_name or os.path.basename(rom_path)
+    print(f"Fixed policy ({label}): first {len(actions)} actions of Jericho's walkthrough "
           f"(identical every run).\n")
 
-    d = summarize("default (unseeded)", [replay(None, actions) for _ in range(args.runs)])
-    z = summarize("explicit seed=0", [replay(0, actions) for _ in range(args.runs)])
+    d = summarize("default (unseeded)", [replay(None, actions, rom_path) for _ in range(n_runs)])
+    z = summarize("explicit seed=0", [replay(0, actions, rom_path) for _ in range(n_runs)])
     rng = random.Random(META_SEED)
-    seeds = [rng.randint(1, 2**31 - 1) for _ in range(args.runs)]
-    r = summarize("randomized positive", [replay(s, actions) for s in seeds])
+    seeds = [rng.randint(1, 2**31 - 1) for _ in range(n_runs)]
+    r = summarize("randomized positive", [replay(s, actions, rom_path) for s in seeds])
 
     print(f"\n  resolved engine seed  default={d['resolved_seeds'][:6]}  "
           f"seed0={z['resolved_seeds'][:6]}  random={r['resolved_seeds'][:6]}")
     print(f"\nReading (jericho {jericho.__version__}):")
     for line in reading.describe_seed_axis(d, z, r):
         print(f"  - {line}")
+    print()
+
+    result = {
+        "rom": os.path.basename(rom_path),
+        "rom_sha256": rom_util.sha256(rom_path),
+        "walkthrough_seed": wt_seed,
+        "meta_seed": META_SEED,
+        "actions": len(actions),
+        "action_list": actions,
+        "runs_per_condition": n_runs,
+        "conditions": [d, z, r],
+    }
+    if game_name is not None:
+        result["game"] = game_name
+    return result
+
+
+def default_artifact_path(suite: bool = False):
+    """One file per engine version: two versions' artifacts differing only in the
+    `jericho_version` field ARE the note's version-invariance evidence."""
+    stem = "seed_confound_suite" if suite else "seed_confound_demo"
+    return os.path.join(
+        ARTIFACT_DIR, f"{stem}_jericho-{jericho.__version__}.json")
+
+
+def main():
+    global ROM
+    ap = argparse.ArgumentParser()
+    rom_util.add_rom_arguments(ap, "seed_confound_demo.py")
+    ap.add_argument("--suite-dir", metavar="DIR",
+                    help="Run the multi-game suite (6 games) from DIR containing "
+                         "BYU-PCCL jericho-game-suite ROMs.")
+    ap.add_argument("--actions", type=int, default=40,
+                    help="Fixed walkthrough-prefix length for single-ROM mode (default 40).")
+    ap.add_argument("--runs", type=int, default=100, help="Runs per condition (default 100).")
+    ap.add_argument("--out", nargs="?", const="", metavar="PATH",
+                    help="Write the machine-readable artifact. Bare --out uses the "
+                         "canonical data/seed_confound_{demo,suite}_jericho-<version>.json.")
+    args = ap.parse_args()
+
+    if args.suite_dir:
+        games = []
+        for game_name, rom_name, k in SUITE_SPECS:
+            rom_path = rom_util.resolve_named(
+                rom_name, args.suite_dir, verify=not args.no_verify_rom)
+            games.append(run_game(rom_path, k, args.runs, game_name=game_name))
+        if args.out is not None:
+            path = args.out or default_artifact_path(suite=True)
+            os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+            artifact = {
+                "jericho_version": jericho.__version__,
+                "meta_seed": META_SEED,
+                "runs_per_condition": args.runs,
+                "games": games,
+            }
+            with open(path, "w") as fh:
+                json.dump(artifact, fh, indent=2, sort_keys=True)
+                fh.write("\n")
+            print(f"wrote {path}")
+        return
+
+    ROM = rom_util.resolve_from_args(args)
+    game_data = run_game(ROM, args.actions, args.runs)
 
     if args.out is not None:
-        path = args.out or default_artifact_path()
+        path = args.out or default_artifact_path(suite=False)
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         artifact = {
             # Everything needed to re-derive the table, and to tell whether a
             # re-run that disagrees differs in the environment or in the finding.
             "jericho_version": jericho.__version__,
-            "rom": os.path.basename(ROM),
-            "rom_sha256": rom_util.sha256(ROM),
-            "meta_seed": META_SEED,
-            "actions": len(actions),
-            "action_list": actions,
-            "runs_per_condition": args.runs,
-            "conditions": [d, z, r],
+            **{k: v for k, v in game_data.items() if k != "walkthrough_seed"},
         }
         with open(path, "w") as fh:
             json.dump(artifact, fh, indent=2, sort_keys=True)
             fh.write("\n")
-        print(f"\nwrote {path}")
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":

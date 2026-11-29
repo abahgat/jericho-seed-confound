@@ -19,6 +19,18 @@ import os
 #: SHA-256 of the Zork I release every committed artifact was generated against.
 EXPECTED_SHA256 = "0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd"
 
+#: Verified SHA-256 digests for the multi-game Jericho benchmark suite (BYU-PCCL
+#: `jericho-game-suite`). Every multi-game artifact records `rom_sha256` per
+#: game and is verified against this table.
+EXPECTED_SHA256_BY_ROM: dict[str, str] = {
+    "zork1.z5": EXPECTED_SHA256,
+    "advent.z5": "6179b5d5b17d692ec83fe64101ff8e4092390166c2b05063e7310eb976b93ea0",
+    "zork3.z5": "dce7e6f757fb8379dea9da9c13cdda5412ba03fa9b70d79fb6b8c7faf5970692",
+    "ztuu.z5": "c5c120169e5b210dd462834439a76ba90e2c78f1c063af6caa9548eeebd7cee8",
+    "spellbrkr.z3": "7680fe943cb2cea2ff2faf47cac6fcd38212e9d8e3652a51da9a6fd69a79870a",
+    "wishbringer.z3": "b7c23d545903cd6b8ce51c4b3fa76dd6cfddfbdc992960fa2c527363e844f2a7",
+}
+
 DEFAULT_BASENAME = "zork1.z5"
 ENV_VAR = "ZORK1_ROM"
 
@@ -108,3 +120,26 @@ def resolve_from_args(args) -> str:
     """Convenience wrapper for a parser built with `add_rom_arguments`."""
     return resolve(args.rom, verify=not args.no_verify_rom,
                    script_name=getattr(args, "_script_name", "the demo"))
+
+
+def resolve_named(rom_name: str, suite_dir: str, *, verify: bool = True) -> str:
+    """Resolve and optionally SHA-256-verify a named ROM inside `suite_dir`."""
+    path = os.path.abspath(os.path.join(suite_dir, rom_name))
+    if not os.path.isfile(path):
+        raise SystemExit(
+            f"ROM {rom_name!r} not found in {suite_dir!r}.\n"
+            "Supply a directory containing the BYU-PCCL jericho-game-suite ROMs "
+            "(not distributed with this repository)."
+        )
+    if verify:
+        expected = EXPECTED_SHA256_BY_ROM.get(rom_name)
+        if expected is None:
+            raise SystemExit(
+                f"No expected SHA-256 registered for {rom_name!r} in rom.EXPECTED_SHA256_BY_ROM. "
+                "Pass --no-verify-rom to skip verification."
+            )
+        actual = sha256(path)
+        if actual != expected:
+            raise SystemExit(_MISMATCH.format(
+                path=path, expected=expected, actual=actual))
+    return path

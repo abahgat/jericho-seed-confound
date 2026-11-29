@@ -48,7 +48,7 @@
       "deaths": 0,
       "distinct_scores": 1,
       "distinct_world_states": 1,
-      "n": 12,
+      "n": 100,
       "resolved_seeds": [
         12
       ],
@@ -57,86 +57,715 @@
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         }
       ],
       "score_max": 59,
       "score_mean": 59,
       "score_min": 59,
-      "score_sd": 0.0
+      "score_sd": 0.0,
+      "victories": 0
     },
     {
       "condition": "explicit seed=0",
       "deaths": 0,
       "distinct_scores": 1,
       "distinct_world_states": 1,
-      "n": 12,
+      "n": 100,
       "resolved_seeds": [
         12
       ],
@@ -145,183 +774,1529 @@
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 12,
           "score": 59,
-          "state_hash": "58e733a431a9ad27c621143dbbe57887"
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 12,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
         }
       ],
       "score_max": 59,
       "score_mean": 59,
       "score_min": 59,
-      "score_sd": 0.0
+      "score_sd": 0.0,
+      "victories": 0
     },
     {
       "condition": "randomized positive",
-      "deaths": 9,
+      "deaths": 72,
       "distinct_scores": 2,
-      "distinct_world_states": 11,
-      "n": 12,
+      "distinct_world_states": 78,
+      "n": 100,
       "resolved_seeds": [
+        17955931,
+        36205415,
         47536117,
+        51586981,
+        93966350,
+        112912235,
+        161017006,
+        191826815,
+        204112764,
+        208503965,
+        226402809,
+        231677887,
+        251336698,
+        269950009,
+        329467545,
+        360808696,
+        364040099,
+        368437081,
         400513420,
+        415954171,
+        457468387,
+        479062775,
+        482345263,
+        486961960,
+        573698721,
+        591002989,
+        598921801,
+        651437861,
+        652152207,
+        652528654,
+        658160677,
+        667305987,
+        704055841,
+        722666774,
+        738623780,
+        781975508,
+        792065631,
+        801048128,
         809898212,
+        848536503,
+        864613953,
+        913309595,
+        913434199,
+        926728706,
         937858859,
+        965173109,
         988104074,
         991003636,
+        1082987800,
+        1092426656,
+        1118346002,
+        1160966775,
+        1169031284,
         1190136756,
+        1196853384,
+        1197971484,
+        1199462131,
+        1237408619,
+        1251164711,
+        1299147129,
+        1313470904,
+        1326507343,
+        1333682868,
+        1351301365,
+        1356000326,
+        1362776993,
+        1375822069,
+        1409465374,
         1426703850,
+        1448501119,
+        1469280456,
+        1504071633,
+        1517037159,
+        1556344552,
+        1565906372,
+        1599383473,
         1603651815,
+        1621767382,
+        1640344050,
+        1660295008,
+        1680258353,
+        1685343987,
+        1690207208,
         1775551026,
+        1805648815,
+        1825915503,
+        1857108031,
+        1866758603,
+        1878967871,
+        1884920766,
+        1922974445,
+        1943425839,
+        1990552210,
+        1997164815,
+        2009969422,
+        2058058138,
         2068460286,
-        2126310503
+        2121319269,
+        2126310503,
+        2127297784
       ],
       "runs": [
         {
           "died": false,
           "resolved_seed": 2068460286,
           "score": 59,
-          "state_hash": "a454373b9a39d042abfbc80252a7b5d1"
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 988104074,
           "score": 30,
-          "state_hash": "4058e0019f003f1342c0a3e95316deba"
+          "state_hash": "4058e0019f003f1342c0a3e95316deba",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 2126310503,
           "score": 30,
-          "state_hash": "5bc0fcfcd10775ebe322c2891d46156c"
+          "state_hash": "5bc0fcfcd10775ebe322c2891d46156c",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 1775551026,
           "score": 30,
-          "state_hash": "caba8897db5124a5c488a29252f1a605"
+          "state_hash": "caba8897db5124a5c488a29252f1a605",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 1190136756,
           "score": 30,
-          "state_hash": "971882d4a10989c2616fe8699c789894"
+          "state_hash": "971882d4a10989c2616fe8699c789894",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 47536117,
           "score": 59,
-          "state_hash": "09023cdf2fab2940e7f240c8208e9071"
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 1426703850,
           "score": 30,
-          "state_hash": "562c04142d92d638b3e8853e28a7efe9"
+          "state_hash": "562c04142d92d638b3e8853e28a7efe9",
+          "victory": false
         },
         {
           "died": false,
           "resolved_seed": 809898212,
           "score": 59,
-          "state_hash": "a454373b9a39d042abfbc80252a7b5d1"
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 937858859,
           "score": 30,
-          "state_hash": "8db9b72a8f280f651a3ea8d10aaea156"
+          "state_hash": "8db9b72a8f280f651a3ea8d10aaea156",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 400513420,
           "score": 30,
-          "state_hash": "362598a17be33abd554cb535b00d01f7"
+          "state_hash": "362598a17be33abd554cb535b00d01f7",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 1603651815,
           "score": 30,
-          "state_hash": "53299ef216ddc98a3c89c6e9220836f3"
+          "state_hash": "53299ef216ddc98a3c89c6e9220836f3",
+          "victory": false
         },
         {
           "died": true,
           "resolved_seed": 991003636,
           "score": 30,
-          "state_hash": "5c0e4404f8d0e32f4ec025c2de33ea73"
+          "state_hash": "5c0e4404f8d0e32f4ec025c2de33ea73",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 479062775,
+          "score": 30,
+          "state_hash": "70c8257c2e18eef9c06ef276fc509f03",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1685343987,
+          "score": 30,
+          "state_hash": "5a4f4be04fdd734bec7f1a3b61ff11af",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1197971484,
+          "score": 30,
+          "state_hash": "5bebeafd74621e8bcaaa7de701b90634",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1997164815,
+          "score": 30,
+          "state_hash": "2a1f4e32d64f7339af04dbb99fa1cc2e",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 658160677,
+          "score": 30,
+          "state_hash": "96fdb9dca2a613e70899e5c0ac5922f8",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 51586981,
+          "score": 30,
+          "state_hash": "239bdeedb32adeb81700f4ce53589211",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 457468387,
+          "score": 30,
+          "state_hash": "508be2dd9845ea44311972cc7f471d51",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1333682868,
+          "score": 30,
+          "state_hash": "e967abd9f856c2cbe81b0036d73e75ec",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1326507343,
+          "score": 59,
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1690207208,
+          "score": 30,
+          "state_hash": "3a4afe338a93e6e08593a5b6b7fb2130",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1825915503,
+          "score": 59,
+          "state_hash": "b1e5412966a6a55f4c57cec1dfe2b0bf",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 738623780,
+          "score": 30,
+          "state_hash": "381fefabf2f3dcf8263e1ac98c48d74d",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 722666774,
+          "score": 59,
+          "state_hash": "58e733a431a9ad27c621143dbbe57887",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 415954171,
+          "score": 30,
+          "state_hash": "ab2f856aea846525e98590386edf6867",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1990552210,
+          "score": 30,
+          "state_hash": "9f6da036008f50c5de5976c8d29bb345",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1556344552,
+          "score": 30,
+          "state_hash": "7c302461eb0cb276edc19da3a26a8bca",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1504071633,
+          "score": 30,
+          "state_hash": "fe203f4aea995124f41e1b27d4598876",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 801048128,
+          "score": 59,
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1356000326,
+          "score": 30,
+          "state_hash": "4cf74acc48faae65b04b4167338e1b22",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 360808696,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1943425839,
+          "score": 30,
+          "state_hash": "3ce99cce0c6fa237ae4d93bfebf2ecc4",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 482345263,
+          "score": 59,
+          "state_hash": "b1e5412966a6a55f4c57cec1dfe2b0bf",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 913309595,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1922974445,
+          "score": 30,
+          "state_hash": "46a775c626f99bcdb81c9583b5ecebf0",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 598921801,
+          "score": 30,
+          "state_hash": "ba95e73ecc4136ef1ae6373d1fe8a88f",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1169031284,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 329467545,
+          "score": 30,
+          "state_hash": "230a4c8ec950beab8768118a687f9b43",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 667305987,
+          "score": 30,
+          "state_hash": "4e74e7ccc7555b2f56154307a1e5d215",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1362776993,
+          "score": 30,
+          "state_hash": "fa5c5043f48362c9943b9bc7109f8004",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 368437081,
+          "score": 30,
+          "state_hash": "a38f5bd06e8acf1eadb4299ab8fd5f44",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 204112764,
+          "score": 30,
+          "state_hash": "24b63fe4af179bb8dc7601822965aa5f",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1409465374,
+          "score": 30,
+          "state_hash": "56fad84c4b0bb54286e0b004c25325ea",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1866758603,
+          "score": 30,
+          "state_hash": "d432c181e9215980e75d3b8c4bd15574",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1092426656,
+          "score": 30,
+          "state_hash": "1f21af922380ecc4477e4a9549710d7e",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 93966350,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1640344050,
+          "score": 30,
+          "state_hash": "b3ada0792c60cba52077f604ed010dfd",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 573698721,
+          "score": 30,
+          "state_hash": "ec76fde7e8fb9f433adbeb11df0b45fa",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 652152207,
+          "score": 30,
+          "state_hash": "c85b78a16da5dd42db13008b6eac998e",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 965173109,
+          "score": 59,
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 864613953,
+          "score": 30,
+          "state_hash": "03d3329384b3169da960cec0d0415dac",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 2121319269,
+          "score": 30,
+          "state_hash": "242cdb88d0983150397a92e02558ab8d",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1660295008,
+          "score": 30,
+          "state_hash": "ae2e107ab4630c8ac4e9d8576c9c805e",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 112912235,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1517037159,
+          "score": 30,
+          "state_hash": "a6578e4d73fea7c90dff499cec2e762c",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1565906372,
+          "score": 30,
+          "state_hash": "dc1d2d199215230209d265c9ce181557",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1599383473,
+          "score": 30,
+          "state_hash": "ca6d51041a478c73e595dd19aea7cbc6",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 161017006,
+          "score": 30,
+          "state_hash": "de39cf2210162d69db4ac862cc3a2d2a",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 781975508,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1082987800,
+          "score": 30,
+          "state_hash": "5f1ef007fee018926dd2c34520e9309f",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 2127297784,
+          "score": 30,
+          "state_hash": "4e390f6e111a1dd5ca6dff6f83193d99",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1621767382,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 848536503,
+          "score": 59,
+          "state_hash": "19ff9e725679de5a91d7eaaad73b961e",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1805648815,
+          "score": 30,
+          "state_hash": "f29e3f9e5a707cd6c4bb77141de9808c",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1237408619,
+          "score": 30,
+          "state_hash": "aa5fa5a1853377030538140a527f3ccc",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 231677887,
+          "score": 59,
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1680258353,
+          "score": 30,
+          "state_hash": "5157c4b6bdb30b71965c64fa27898b59",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 251336698,
+          "score": 30,
+          "state_hash": "0686168792bde7729db9ec56b88d4cbf",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 652528654,
+          "score": 30,
+          "state_hash": "225ff047f5859767aaf5fd33cabc4fe4",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 486961960,
+          "score": 30,
+          "state_hash": "1319f5fa9eb8fe73a1fec1e85f10aa4a",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 651437861,
+          "score": 30,
+          "state_hash": "de72c3c99d7b159976848c3ded9db74a",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 913434199,
+          "score": 30,
+          "state_hash": "3d43d28f1c0c95a99a257a821ceae282",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 2009969422,
+          "score": 30,
+          "state_hash": "921484a93c7a02ca32522abbc60b7544",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1313470904,
+          "score": 30,
+          "state_hash": "60f82ea69f503e11aad663604c67734f",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1375822069,
+          "score": 30,
+          "state_hash": "27200e77cb312a491b061339a3ed8394",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 226402809,
+          "score": 30,
+          "state_hash": "b311e2a52f6a6eaec1692b299b1a59bb",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1884920766,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1118346002,
+          "score": 59,
+          "state_hash": "b1e5412966a6a55f4c57cec1dfe2b0bf",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 364040099,
+          "score": 30,
+          "state_hash": "0e2294f9cd79edd49bbcdfe47f39c4b2",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 17955931,
+          "score": 30,
+          "state_hash": "61fa5495eea793f002b67a30749faad2",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1878967871,
+          "score": 30,
+          "state_hash": "b394efb828e95a89654a22799d816c4f",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 591002989,
+          "score": 59,
+          "state_hash": "b1e5412966a6a55f4c57cec1dfe2b0bf",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1448501119,
+          "score": 30,
+          "state_hash": "e2d70850ab643b59f9463c360c3f9b74",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 926728706,
+          "score": 59,
+          "state_hash": "e7e4552b3718e32cf3afa1169a477d29",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1299147129,
+          "score": 30,
+          "state_hash": "73f3a91617495be0b1a08f018b62882d",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 792065631,
+          "score": 30,
+          "state_hash": "9c15b9565737eebeefd039da4a7500b2",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1196853384,
+          "score": 59,
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1199462131,
+          "score": 59,
+          "state_hash": "09023cdf2fab2940e7f240c8208e9071",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 2058058138,
+          "score": 30,
+          "state_hash": "a561d8de01c4483d252dba3a08c9a3e2",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 191826815,
+          "score": 59,
+          "state_hash": "19ff9e725679de5a91d7eaaad73b961e",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1160966775,
+          "score": 30,
+          "state_hash": "ea8b05b9513888423abe4eac31988f78",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 36205415,
+          "score": 30,
+          "state_hash": "08007b1ade57f3a31a8555711cd922e1",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 1469280456,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1251164711,
+          "score": 30,
+          "state_hash": "e035a4b00ad5f5ec9a59813d91d306a1",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 704055841,
+          "score": 59,
+          "state_hash": "a454373b9a39d042abfbc80252a7b5d1",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1857108031,
+          "score": 30,
+          "state_hash": "b430fc2d851b6427b41a4f8e170a8e6c",
+          "victory": false
+        },
+        {
+          "died": false,
+          "resolved_seed": 269950009,
+          "score": 59,
+          "state_hash": "b1e5412966a6a55f4c57cec1dfe2b0bf",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 208503965,
+          "score": 30,
+          "state_hash": "526f6fbcd89c7b81aae79bfccc56aa9c",
+          "victory": false
+        },
+        {
+          "died": true,
+          "resolved_seed": 1351301365,
+          "score": 30,
+          "state_hash": "5176325d6d37fad4107c539bdea05e7b",
+          "victory": false
         }
       ],
       "score_max": 59,
-      "score_mean": 37.25,
+      "score_mean": 38.12,
       "score_min": 30,
-      "score_sd": 12.55736835487436
+      "score_sd": 13.020967705973316,
+      "victories": 0
     }
   ],
   "jericho_version": "3.2.0",
   "meta_seed": 20260724,
   "rom": "zork1.z5",
   "rom_sha256": "0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd",
-  "runs_per_condition": 12
+  "runs_per_condition": 100
 }
