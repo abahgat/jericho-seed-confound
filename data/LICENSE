@@ -1,7 +1,6 @@
 The contents of this directory — the machine-readable results in
-seed_confound_demo_jericho-*.json, seed_path_demo_jericho-*.json and
-audit_frotzenv_seeding_*.json — are released under the Creative Commons
-Attribution 4.0 International licence
+seed_*_jericho-*.json and audit_frotzenv_seeding_*.json — are released under
+the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
 The audit artifact quotes single lines of third-party source code as evidence for
