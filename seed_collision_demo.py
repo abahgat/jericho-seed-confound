@@ -2,12 +2,14 @@
 """Demonstration of `seed=-1` same-second collision (`time(0) & 0x7fff`).
 
 No model and no API calls. Passing `seed=-1` to `jericho.FrotzEnv` (the value
-Jericho's docstring describes as "changes with time", and the new unseeded
-default in microsoft/jericho#88) seeds Frotz's Z-machine RNG with
+Jericho's docstring describes as "changes with time", and the legacy fallback
+when no walkthrough binding exists) seeds Frotz's Z-machine RNG with
 `time(0) & 0x7fff` in C (`frotz/src/common/random.c`). Because `time(0)` has
 one-second resolution, any environments instantiated within the same wall-clock
 second — such as a vectorized RL environment pool or parallel evaluation
 workers — receive the exact same 15-bit seed and replay identical RNG tapes.
+(This is why `microsoft/jericho#88` draws unseeded values in Python instead of
+delegating to `-1`.)
 
 Two conditions, both replaying the identical 40-action Zork I walkthrough prefix:
   1. `seed=-1 (tight loop)`  -> N environments instantiated back-to-back with

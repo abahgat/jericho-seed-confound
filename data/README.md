@@ -1,65 +1,76 @@
 # Artifact schema
 
-Two artifacts per engine version, written by the demos with `--out` and validated
-by the tests in the parent directory. Every demonstration number the paper tables
-comes from these files; nothing is transcribed by hand. The note's hand-verified
-audit of the named systems is a code read and has no artifact here.
+Five demonstration artifacts per engine version (single-game Zork I seed-axis and
+path-axis demos, six-game seed-axis and path-axis suites, and the `seed=-1`
+same-second collision demo), written with `--out` and validated by the tests in
+the parent directory. Every demonstration number the paper tables comes from
+these files; nothing is transcribed by hand. The note's hand-verified audit of
+the named systems is a code read and has no artifact here.
 
 Their agreement across engine versions **is** the note's version-invariance
-evidence: `seed_confound_demo_jericho-3.2.0.json` and
-`…-3.3.1.json` must be identical in every field except `jericho_version`, and
-`test_seed_confound_artifact.py::test_version_invariance` asserts exactly that.
+evidence: `…_jericho-3.2.0.json` and `…_jericho-3.3.1.json` must be identical in
+every field except `jericho_version` (and wall-clock timestamps for the collision
+demo), asserted by the `test_*version_invariance` tests.
 
 ## Shared provenance fields
 
 | Field | Meaning |
 |---|---|
-| `jericho_version` | Engine version the run was made with |
-| `rom` | Game file basename (always `zork1.z5`) |
-| `rom_sha256` | Digest of the game file; must equal `rom.EXPECTED_SHA256` |
+| `jericho_version` | Engine version the run was made with (`3.2.0` or `3.3.1`) |
+| `rom` | Game file basename (e.g., `zork1.z5`, `advent.z5`, `zork3.z5`, `ztuu.z5`, `spellbrkr.z3`, `wishbringer.z3`) |
+| `rom_sha256` | Digest of the game file; must equal `rom.EXPECTED_SHA256_BY_ROM[rom]` |
 
-## `seed_confound_demo_jericho-*.json` — the seed axis
+## `seed_confound_{demo,suite}_jericho-*.json` — the seed axis
 
 | Field | Meaning |
 |---|---|
-| `meta_seed` | Seed for the demo's *own* draw of the randomized condition's per-run seeds, so the demonstration itself replays identically |
+| `meta_seed` | Seed for the demo's *own* draw of the randomized condition's per-run seeds (`20260724`), so the demonstration itself replays identically |
 | `actions` / `action_list` | Length of, and the full, fixed walkthrough prefix replayed every run |
-| `runs_per_condition` | N per condition (12 as published) |
+| `runs_per_condition` | N per condition (`100` as published) |
 | `conditions[]` | Three entries: `default (unseeded)`, `explicit seed=0`, `randomized positive` |
+| `games[]` *(suite only)* | List of per-game records (each carrying `game`, `rom`, `rom_sha256`, `actions`, `action_list`, `conditions[]`) across six Jericho games |
 
 Each condition carries `n`, `score_mean`, `score_sd`, `score_min`, `score_max`,
 `distinct_scores`, `distinct_world_states`, `deaths`, `resolved_seeds` (the seeds
 the engine actually bound, deduped and sorted) and `runs[]`.
 
 Each run carries `resolved_seed`, `score`, `state_hash` (Jericho's world-state
-hash — the DV, sensitive to *any* engine-RNG divergence, not only combat) and
-`died`.
+hash, sensitive to *any* engine-RNG divergence, not only combat) and `died`.
 
-The headline reading: under `default` and `seed=0`, `resolved_seeds == [12]` and
-`distinct_world_states == 1` — twelve "independent" runs are twelve copies of one
-draw. Note that `action_list` is stored once at top level, shared by all three
-conditions; behaviour-fixity is therefore a property of the schema rather than
-something re-derivable from the file.
+The headline reading: under `default` and `seed=0`, all 100 runs collapse to
+`distinct_world_states == 1` (SD 0.00) on every game — and on Zork I (`12`) and
+Adventure (`5`), `seed=0` silently rebinds the nonzero walkthrough seed via
+falsy coalescing.
 
-## `seed_path_demo_jericho-*.json` — the path axis
+## `seed_path_{demo,suite}_jericho-*.json` — the path axis
 
 | Field | Meaning |
 |---|---|
-| `base_action_list` | Walkthrough prefix through `kill_action` |
-| `kill_action` | The fight the conditions differ on (`Kill troll with sword`) |
+| `base_action_list` | Walkthrough prefix through the target event |
 | `pad_action` | The padding action, identical in both padded conditions (`look`) |
-| `quiet_insert_index` | Where the RNG-quiet padding goes (6 — above ground, no hostile NPC) |
-| `rng_insert_index` | Where the RNG-consuming padding goes (27 — inside the Troll Room) |
+| `quiet_insert_index` | Where the RNG-quiet padding goes (zero engine draws) |
+| `rng_insert_index` | Where the RNG-consuming padding goes (shifts the frozen tape) |
 | `conditions[]` | Four entries: `baseline`, `quiet padding x1`, `quiet padding x3`, `rng padding x1` |
+| `games[]` *(suite only)* | Per-game records across all six Jericho games |
 
-Each condition carries `resolved_seed` (always 12 — every condition runs on the
-frozen tape), `score`, `state_hash`, `fight_obs` (the observation text at the
-fight), `n_actions` and `matches_baseline`.
+Each condition carries `resolved_seed`, `score`, `state_hash`, `fight_obs`,
+`n_actions` and `matches_baseline`. On all six games, the two quiet-padding
+conditions match baseline byte-for-byte despite a longer path, while `rng
+padding x1` flips `state_hash`, `score`, and observation (killing the agent in
+four of six games).
 
-The headline reading: the two quiet-padding conditions match baseline in
-`state_hash`, `score` and `fight_obs` despite a longer path, while `rng padding
-x1` — the same `look`, one room deeper — differs in all three. Exposure tracks
-RNG-consuming operations, not move count.
+## `seed_collision_demo_jericho-*.json` — `seed=-1` same-second collision
+
+| Field | Meaning |
+|---|---|
+| `conditions[]` | Two entries on Zork I ($k=40$, $N=12$): `seed=-1 (tight loop)` and `randomized positive` |
+| `same_second_groups[]` | Runs grouped by wall-clock second (`wall_time_before == wall_time_after`), recording `count` and `distinct_world_states` |
+| `all_same_second_identical` | `true` when every same-second group collapses to a single world state |
+
+The headline reading: instantiating 12 `FrotzEnv(rom, seed=-1)` environments in
+a tight loop within one wall-clock second collapses all 12 runs to one identical
+realization via `time(0) & 0x7fff`, whereas Python-drawn positive seeds produce
+11 distinct world states with zero collisions.
 
 ## `audit_frotzenv_seeding_<date>.json` — the prevalence screen
 

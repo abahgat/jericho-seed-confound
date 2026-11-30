@@ -16,9 +16,11 @@ abstract: >-
   that Jericho's environment constructor, called without an explicit seed,
   silently binds each game's fixed walkthrough seed. Runs presented as
   independent samples then share one frozen RNG realization. Includes the
-  seed-axis and path-axis demonstrations, their machine-readable results for two
-  engine versions, tests that re-derive every tabled claim from those results
-  without the engine, and the field-level screen of public FrotzEnv call sites.
+  6-game (N=100) seed-axis and path-axis demonstrations, the seed=-1 same-second
+  collision demonstration, their machine-readable results for two engine
+  versions (jericho 3.2.0 and 3.3.1), tests that re-derive every tabled claim
+  from those results without the engine, and the field-level screen of public
+  FrotzEnv call sites.
 keywords:
   - jericho
   - interactive fiction
@@ -30,5 +32,7 @@ keywords:
 license: CC-BY-4.0
 # Zenodo mints the DOI from the GitHub release, so this version must equal the
 # release tag; a mismatch lands on the archived record.
+# TODO before cutting the next GitHub release (e.g., v2.0.0 after peer review):
+# update `version` and `date-released` to match the new release tag and date.
 version: v1.0.0
 date-released: '2026-09-17'
