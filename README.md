@@ -51,7 +51,7 @@ That re-derives, from `data/`:
 - on the frozen default tape of all six games, RNG-quiet `look` padding leaves
   the final state byte-identical while **one** RNG-consuming `look` flips the
   outcome (killing the agent in four of six games);
-- instantiating 12 `FrotzEnv(rom, seed=-1)` environments in a tight loop within
+- resetting 12 `FrotzEnv(rom, seed=-1)` environments in a tight loop within
   one wall-clock second collapses all 12 runs to **one** identical realization
   via `time(0) & 0x7fff`, whereas Python-drawn positive seeds avoid collisions;
 - the artifacts for jericho 3.2.0 and 3.3.1 agree in every field except the

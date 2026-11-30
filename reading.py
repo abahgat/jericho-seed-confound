@@ -127,7 +127,7 @@ def describe_path_axis(conditions: list[dict], *, pad_action: str,
     if all(c["matches_baseline"] for c in quiet):
         lines.append(
             f"quiet padding is inert: {len(quiet)} condition(s) inserting "
-            f"`{pad_action}` above ground (index {quiet_index}) leave the fight "
+            f"`{pad_action}` at RNG-quiet index {quiet_index} leave the outcome "
             "byte-identical to baseline — same world-state hash, score and "
             "observation — despite a longer action path.")
     else:
@@ -139,7 +139,7 @@ def describe_path_axis(conditions: list[dict], *, pad_action: str,
     if not rng["matches_baseline"]:
         lines.append(
             f"one RNG-consuming action flips it: the SAME `{pad_action}`, placed "
-            f"inside the Troll Room (index {rng_index}), diverges from baseline "
+            f"at RNG-consuming index {rng_index}, diverges from baseline "
             f"(score {rng['score']} vs {baseline['score']}). The action string is "
             "identical; only its RNG consumption differs — so exposure tracks "
             "RNG-consuming operations, not move count.")

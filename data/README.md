@@ -28,14 +28,16 @@ demo), asserted by the `test_*version_invariance` tests.
 | `actions` / `action_list` | Length of, and the full, fixed walkthrough prefix replayed every run |
 | `runs_per_condition` | N per condition (`100` as published) |
 | `conditions[]` | Three entries: `default (unseeded)`, `explicit seed=0`, `randomized positive` |
-| `games[]` *(suite only)* | List of per-game records (each carrying `game`, `rom`, `rom_sha256`, `actions`, `action_list`, `conditions[]`) across six Jericho games |
+| `games[]` *(suite only)* | List of per-game records (each carrying `game`, `rom`, `rom_sha256`, `walkthrough_seed`, `meta_seed`, `actions`, `action_list`, `runs_per_condition`, `conditions[]`) across six Jericho games |
 
 Each condition carries `n`, `score_mean`, `score_sd`, `score_min`, `score_max`,
-`distinct_scores`, `distinct_world_states`, `deaths`, `resolved_seeds` (the seeds
-the engine actually bound, deduped and sorted) and `runs[]`.
+`distinct_scores`, `distinct_world_states`, `deaths`, `victories`,
+`resolved_seeds` (the seeds the engine actually bound, deduped and sorted) and
+`runs[]`.
 
 Each run carries `resolved_seed`, `score`, `state_hash` (Jericho's world-state
-hash, sensitive to *any* engine-RNG divergence, not only combat) and `died`.
+hash, sensitive to *any* engine-RNG divergence, not only combat), `died`, and
+`victory`.
 
 The headline reading: under `default` and `seed=0`, all 100 runs collapse to
 `distinct_world_states == 1` (SD 0.00) on every game — and on Zork I (`12`) and
@@ -46,31 +48,31 @@ falsy coalescing.
 
 | Field | Meaning |
 |---|---|
-| `base_action_list` | Walkthrough prefix through the target event |
+| `base_action_list` | Walkthrough prefix through the target event (`actions` records its length in suite entries; single-game demo also records `kill_action`) |
 | `pad_action` | The padding action, identical in both padded conditions (`look`) |
 | `quiet_insert_index` | Where the RNG-quiet padding goes (zero engine draws) |
 | `rng_insert_index` | Where the RNG-consuming padding goes (shifts the frozen tape) |
 | `conditions[]` | Four entries: `baseline`, `quiet padding x1`, `quiet padding x3`, `rng padding x1` |
-| `games[]` *(suite only)* | Per-game records across all six Jericho games |
+| `games[]` *(suite only)* | Per-game records (each also carrying `walkthrough_seed`) across all six Jericho games |
 
 Each condition carries `resolved_seed`, `score`, `state_hash`, `fight_obs`,
-`n_actions` and `matches_baseline`. On all six games, the two quiet-padding
-conditions match baseline byte-for-byte despite a longer path, while `rng
-padding x1` flips `state_hash`, `score`, and observation (killing the agent in
-four of six games).
+`died`, `n_actions` and `matches_baseline`. On all six games, the two
+quiet-padding conditions match baseline byte-for-byte despite a longer path,
+while `rng padding x1` flips `state_hash`, `score`, and observation (killing the
+agent in four of six games).
 
 ## `seed_collision_demo_jericho-*.json` — `seed=-1` same-second collision
 
 | Field | Meaning |
 |---|---|
 | `conditions[]` | Two entries on Zork I ($k=40$, $N=12$): `seed=-1 (tight loop)` and `randomized positive` |
-| `same_second_groups[]` | Runs grouped by wall-clock second (`wall_time_before == wall_time_after`), recording `count` and `distinct_world_states` |
+| `same_second_groups[]` | Runs grouped by `env.reset()` wall-clock second (`wall_time_before == wall_time_after`), recording `count` and `distinct_world_states` |
 | `all_same_second_identical` | `true` when every same-second group collapses to a single world state |
 
-The headline reading: instantiating 12 `FrotzEnv(rom, seed=-1)` environments in
+The headline reading: resetting 12 `FrotzEnv(rom, seed=-1)` environments in
 a tight loop within one wall-clock second collapses all 12 runs to one identical
 realization via `time(0) & 0x7fff`, whereas Python-drawn positive seeds produce
-11 distinct world states with zero collisions.
+11 distinct world states with zero collisions inside the same 1-second window.
 
 ## `audit_frotzenv_seeding_<date>.json` — the prevalence screen
 

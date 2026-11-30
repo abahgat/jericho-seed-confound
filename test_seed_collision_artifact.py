@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import statistics as st
 
 import pytest
 
@@ -33,6 +34,24 @@ def _condition(artifact: dict, needle: str) -> dict:
     matches = [c for c in artifact["conditions"] if needle in c["condition"]]
     assert len(matches) == 1, f"expected exactly one {needle!r} condition, got {len(matches)}"
     return matches[0]
+
+
+def _assert_summary_matches_runs(cond: dict) -> None:
+    """Re-derive every tabled summary statistic directly from `runs[]`."""
+    runs = cond["runs"]
+    scores = [r["score"] for r in runs]
+    assert cond["n"] == len(runs)
+    assert cond["score_mean"] == pytest.approx(st.mean(scores), abs=1e-12)
+    expected_sd = st.pstdev(scores) if len(scores) > 1 else 0.0
+    assert cond["score_sd"] == pytest.approx(expected_sd, abs=1e-12)
+    assert cond["score_min"] == min(scores)
+    assert cond["score_max"] == max(scores)
+    assert cond["distinct_scores"] == len(set(scores))
+    assert cond["distinct_world_states"] == len({r["state_hash"] for r in runs})
+    assert cond["deaths"] == sum(1 for r in runs if r["died"])
+    assert cond["victories"] == sum(1 for r in runs if r.get("victory", False))
+    expected_seeds = sorted({r["resolved_seed"] for r in runs if r["resolved_seed"] is not None})
+    assert cond["resolved_seeds"] == expected_seeds
 
 
 def test_artifacts_exist():
@@ -52,11 +71,12 @@ def test_artifact_is_self_describing(path):
     for cond in a["conditions"]:
         assert cond["n"] == a["runs_per_condition"]
         assert len(cond["runs"]) == cond["n"]
+        _assert_summary_matches_runs(cond)
 
 
 @pytest.mark.parametrize("path", ARTIFACTS, ids=lambda p: p.stem)
 def test_same_second_negative_one_runs_collide(path):
-    """Every run instantiated within the same wall-clock second with seed=-1
+    """Every run reset within the same wall-clock second with seed=-1
     must collapse to one identical world-state hash."""
     a = _load(path)
     neg1 = _condition(a, "seed=-1")
@@ -70,25 +90,28 @@ def test_same_second_negative_one_runs_collide(path):
         assert run["resolved_seed"] == -1
         if run["wall_time_before"] == run["wall_time_after"]:
             by_sec.setdefault(run["wall_time_before"], set()).add(run["state_hash"])
-    assert by_sec, "no runs completed constructor inside one wall-clock second"
+    assert by_sec, "no runs completed reset inside one wall-clock second"
     assert all(len(hashes) == 1 for hashes in by_sec.values()), (
         f"{path.name}: runs sharing a wall-clock second did not collide: {by_sec}"
     )
-    # Tight-loop instantiation should place multiple runs in the same second
-    assert max(g["count"] for g in neg1["same_second_groups"]) >= 2
-    assert neg1["distinct_world_states"] <= len(neg1["same_second_groups"])
+    # Tight-loop reset places all N runs cleanly inside a single wall-clock second
+    assert len(neg1["same_second_groups"]) == 1
+    assert neg1["same_second_groups"][0]["count"] == neg1["n"]
+    assert neg1["distinct_world_states"] == 1
 
 
 @pytest.mark.parametrize("path", ARTIFACTS, ids=lambda p: p.stem)
 def test_positive_seed_control_avoids_collisions(path):
     """Python-drawn positive seeds restore multi-state variation with zero
-    same-second collapse."""
+    same-second collapse, even when all N resets execute inside one second."""
     a = _load(path)
     pos = _condition(a, "randomized positive")
     assert pos["distinct_world_states"] > 1
     assert pos["score_sd"] > 0.0
     assert all(s >= 1 for s in pos["resolved_seeds"])
     assert len(pos["resolved_seeds"]) == pos["n"]
+    assert len(pos["same_second_groups"]) == 1
+    assert pos["same_second_groups"][0]["count"] == pos["n"]
 
 
 def _strip_timestamps(cond: dict) -> dict:

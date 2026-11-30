@@ -27,7 +27,9 @@ import reading
 
 DATA = pathlib.Path(__file__).parent / "data"
 SEED_ARTIFACTS = sorted(DATA.glob("seed_confound_demo_jericho-*.json"))
+SEED_SUITE_ARTIFACTS = sorted(DATA.glob("seed_confound_suite_jericho-*.json"))
 PATH_ARTIFACTS = sorted(DATA.glob("seed_path_demo_jericho-*.json"))
+PATH_SUITE_ARTIFACTS = sorted(DATA.glob("seed_path_suite_jericho-*.json"))
 
 
 def _by_name(conditions, prefix):
@@ -211,3 +213,39 @@ def test_path_run_flags_quiet_padding_that_is_not_quiet():
     assert "unexpected: quiet padding changed the outcome" in text
     assert "quiet padding x1" in text
     assert "quiet padding is inert" not in text
+
+
+@pytest.mark.parametrize("artifact", SEED_SUITE_ARTIFACTS, ids=lambda p: p.stem)
+def test_committed_seed_suite_reads_cleanly_for_every_game(artifact):
+    games = json.loads(artifact.read_text())["games"]
+    assert len(games) == 6
+    for g in games:
+        conds = g["conditions"]
+        text = " ".join(reading.describe_seed_axis(
+            _by_name(conds, "default"),
+            _by_name(conds, "explicit seed=0"),
+            _by_name(conds, "randomized"),
+        ))
+        assert "collapses" in text and "ONE realization" in text
+        assert "restores variation" in text
+        assert "ABSENT" not in text
+
+
+@pytest.mark.parametrize("artifact", PATH_SUITE_ARTIFACTS, ids=lambda p: p.stem)
+def test_committed_path_suite_reads_cleanly_without_zork_hardcoding(artifact):
+    games = json.loads(artifact.read_text())["games"]
+    assert len(games) == 6
+    for g in games:
+        text = " ".join(reading.describe_path_axis(
+            g["conditions"],
+            pad_action=g["pad_action"],
+            quiet_index=g["quiet_insert_index"],
+            rng_index=g["rng_insert_index"],
+        ))
+        assert "one frozen tape" in text
+        assert "quiet padding is inert" in text
+        assert "one RNG-consuming action flips it" in text
+        assert "Troll Room" not in text
+        assert "above ground" not in text
+        assert "PREMISE FAILED" not in text
+        assert "unexpected" not in text

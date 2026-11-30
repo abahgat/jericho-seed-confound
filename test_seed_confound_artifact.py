@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import statistics as st
 
 import pytest
 
@@ -37,6 +38,24 @@ def _condition(artifact: dict, needle: str) -> dict:
     matches = [c for c in artifact["conditions"] if needle in c["condition"]]
     assert len(matches) == 1, f"expected exactly one {needle!r} condition, got {len(matches)}"
     return matches[0]
+
+
+def _assert_summary_matches_runs(cond: dict) -> None:
+    """Re-derive every tabled summary statistic directly from `runs[]`."""
+    runs = cond["runs"]
+    scores = [r["score"] for r in runs]
+    assert cond["n"] == len(runs)
+    assert cond["score_mean"] == pytest.approx(st.mean(scores), abs=1e-12)
+    expected_sd = st.pstdev(scores) if len(scores) > 1 else 0.0
+    assert cond["score_sd"] == pytest.approx(expected_sd, abs=1e-12)
+    assert cond["score_min"] == min(scores)
+    assert cond["score_max"] == max(scores)
+    assert cond["distinct_scores"] == len(set(scores))
+    assert cond["distinct_world_states"] == len({r["state_hash"] for r in runs})
+    assert cond["deaths"] == sum(1 for r in runs if r["died"])
+    assert cond["victories"] == sum(1 for r in runs if r.get("victory", False))
+    expected_seeds = sorted({r["resolved_seed"] for r in runs if r["resolved_seed"] is not None})
+    assert cond["resolved_seeds"] == expected_seeds
 
 
 def test_artifacts_exist():
@@ -59,6 +78,7 @@ def test_artifact_is_self_describing(path):
     for cond in a["conditions"]:
         assert cond["n"] == a["runs_per_condition"]
         assert len(cond["runs"]) == cond["n"]
+        _assert_summary_matches_runs(cond)
 
 
 @pytest.mark.parametrize("path", ARTIFACTS, ids=lambda p: p.stem)
@@ -152,6 +172,8 @@ def test_suite_every_game_collapses_on_default_and_seed0_and_varies_when_randomi
         d = _condition(g, "default")
         z = _condition(g, "seed=0")
         r = _condition(g, "randomized")
+        for cond in (d, z, r):
+            _assert_summary_matches_runs(cond)
 
         wt_seed = g["walkthrough_seed"]
         # Default and seed=0 collapse to 1 world state (SD=0) on the walkthrough seed

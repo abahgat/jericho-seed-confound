@@ -4,20 +4,23 @@
 No model and no API calls. Passing `seed=-1` to `jericho.FrotzEnv` (the value
 Jericho's docstring describes as "changes with time", and the legacy fallback
 when no walkthrough binding exists) seeds Frotz's Z-machine RNG with
-`time(0) & 0x7fff` in C (`frotz/src/common/random.c`). Because `time(0)` has
-one-second resolution, any environments instantiated within the same wall-clock
-second — such as a vectorized RL environment pool or parallel evaluation
-workers — receive the exact same 15-bit seed and replay identical RNG tapes.
-(This is why `microsoft/jericho#88` draws unseeded values in Python instead of
-delegating to `-1`.)
+`time(0) & 0x7fff` in C (`os_random_seed` in `frotz/src/dumb/dumb_init.c`,
+invoked on every `FrotzEnv` construction and `env.reset()`). Because `time(0)`
+has one-second resolution, any episodes seeded within the same wall-clock
+second — such as parallel worker constructors or back-to-back `env.reset()`
+calls across an environment pool — receive the exact same 15-bit seed and
+replay identical RNG sequences. (This is why `microsoft/jericho#88` draws
+unseeded values in Python instead of delegating to `-1`.)
 
-Two conditions, both replaying the identical 40-action Zork I walkthrough prefix:
-  1. `seed=-1 (tight loop)`  -> N environments instantiated back-to-back with
-                                `seed=-1`; all runs sharing a wall-clock second
-                                collide onto one identical world state (SD=0).
+Two conditions, both resetting N=12 pre-loaded environments back-to-back within
+one wall-clock second and replaying the identical 40-action Zork I walkthrough
+prefix:
+  1. `seed=-1 (tight loop)`  -> N environments with `seed=-1` reset back-to-back;
+                                all runs sharing a wall-clock second collide onto
+                                one identical world state (SD=0).
   2. `randomized positive`   -> N environments given distinct Python-drawn
-                                positive seeds (`1..2**31 - 1`), the recommended
-                                fix; no same-second collision occurs.
+                                positive seeds (`1..2**31 - 1`), reset in the
+                                same tight loop; no same-second collision occurs.
 
 Usage:
     python seed_collision_demo.py --rom /path/to/zork1.z5 [--actions K] [--runs N] [--out [PATH]]
@@ -44,8 +47,8 @@ META_SEED = 20260724
 ARTIFACT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
-def _run_actions(env, actions: list[str]) -> dict:
-    env.reset()
+def _step_actions(env, actions: list[str]) -> dict:
+    """Step an already-reset environment through `actions` without re-resetting."""
     done = False
     for a in actions:
         _obs, _reward, done, _info = env.step(a)
@@ -61,46 +64,66 @@ def _run_actions(env, actions: list[str]) -> dict:
     }
 
 
-def run_tight_loop_negative_one(rom_path: str, actions: list[str], n_runs: int) -> list[dict]:
-    """Instantiate N `FrotzEnv(rom, seed=-1)` back-to-back, then replay & close."""
-    # Align just after a second tick so a tight loop of N instantiations
-    # cleanly demonstrates the same-second window, while still recording the
-    # exact wall-clock second before and after every constructor call.
+def _align_after_second_tick() -> None:
+    """Align shortly after a wall-clock second tick so a tight reset batch lands cleanly.
+
+    Wait 20ms past the `time.time()` (`CLOCK_REALTIME`) boundary so C's `time(0)`
+    (`CLOCK_REALTIME_COARSE`, updated on ~4ms kernel ticks) has also advanced to
+    the same second, leaving ~980ms for a sub-10ms batch of `env.reset()` calls.
+    """
     t0 = int(time.time())
     while int(time.time()) == t0:
         time.sleep(0.002)
+    time.sleep(0.02)
 
-    envs: list[tuple[int, int, jericho.FrotzEnv]] = []
+
+def _reset_and_replay_pool(envs: list[jericho.FrotzEnv], actions: list[str]) -> list[dict]:
+    """Reset all environments in a tight timed loop, then step each through `actions`.
+
+    `env.reset()` invokes `frotz_lib.setup`, which is the exact C call that
+    queries `os_random_seed()` (`time(0) & 0x7fff` when `seed == -1`). Timing
+    `env.reset()` directly — and stepping afterwards without a second reset —
+    brackets the exact seed draw that governs each episode.
+    """
+    _align_after_second_tick()
+    timed: list[tuple[int, int, jericho.FrotzEnv]] = []
+    for env in envs:
+        t_before = int(time.time())
+        env.reset()
+        t_after = int(time.time())
+        timed.append((t_before, t_after, env))
+
+    results = []
+    for t_before, t_after, env in timed:
+        row = _step_actions(env, actions)
+        row["wall_time_before"] = t_before
+        row["wall_time_after"] = t_after
+        results.append(row)
+    return results
+
+
+def run_tight_loop_negative_one(rom_path: str, actions: list[str], n_runs: int) -> list[dict]:
+    """Construct N `FrotzEnv(rom, seed=-1)`, reset back-to-back, then replay & close."""
+    envs: list[jericho.FrotzEnv] = []
     try:
         for _ in range(n_runs):
-            t_before = int(time.time())
-            env = jericho.FrotzEnv(rom_path, seed=-1)
-            t_after = int(time.time())
-            envs.append((t_before, t_after, env))
-
-        results = []
-        for t_before, t_after, env in envs:
-            row = _run_actions(env, actions)
-            row["wall_time_before"] = t_before
-            row["wall_time_after"] = t_after
-            results.append(row)
-        return results
+            envs.append(jericho.FrotzEnv(rom_path, seed=-1))
+        return _reset_and_replay_pool(envs, actions)
     finally:
-        for _, _, env in envs:
+        for env in envs:
             env.close()
 
 
 def run_positive_seeds(rom_path: str, actions: list[str], seeds: list[int]) -> list[dict]:
-    results = []
-    for s in seeds:
-        t_before = int(time.time())
-        with closing(jericho.FrotzEnv(rom_path, seed=s)) as env:
-            t_after = int(time.time())
-            row = _run_actions(env, actions)
-            row["wall_time_before"] = t_before
-            row["wall_time_after"] = t_after
-            results.append(row)
-    return results
+    """Construct N `FrotzEnv(rom, seed=s)`, reset in the same tight loop, then replay & close."""
+    envs: list[jericho.FrotzEnv] = []
+    try:
+        for s in seeds:
+            envs.append(jericho.FrotzEnv(rom_path, seed=s))
+        return _reset_and_replay_pool(envs, actions)
+    finally:
+        for env in envs:
+            env.close()
 
 
 def summarize(name: str, results: list[dict]) -> dict:
